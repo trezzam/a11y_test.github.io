@@ -125,6 +125,39 @@ h3 {
     font-size: 1.2rem;
 }
 
+.home-video {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    padding: 28px;
+    background-color: #f7f8f8;
+    border: 1px solid #d8dfe3;
+    border-radius: 8px;
+}
+
+.home-video h2,
+.home-video p {
+    margin-top: 0;
+}
+
+.home-video .able-player,
+.home-video video {
+    max-width: 100%;
+}
+
+.home-video details {
+    margin-top: 16px;
+}
+
+.home-video summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.home-video :focus-visible {
+    outline: 3px solid #005aee !important;
+    outline-offset: 3px;
+}
+
 .fila-maquetacion {
     border: 1px solid grey;
 }
