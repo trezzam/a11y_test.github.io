@@ -6,6 +6,9 @@
     <title>Contacto - Casa Rural El Grullo</title>
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ableplayer@5.0.0/build/ableplayer.min.css">
+    <script defer src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/ableplayer@5.0.0/build/ableplayer.min.js"></script>
     <style>
         /* Errores visuales solicitados */
         .error-border {
@@ -164,7 +167,23 @@
             </tbody>
         </table>
 
-
+        <section class="home-video" aria-labelledby="home-video-title">
+            <h2 id="home-video-title">Prueba el reproductor accesible</h2>
+            <p>Este clip de demostración muestra la interfaz de Bing-o-Bakery y se incluye para probar Able Player.</p>
+            <video id="home-able-video" data-able-player preload="metadata" playsinline
+                aria-describedby="home-video-description">
+                <source src="kling_5101_0.mp4" type="video/mp4">
+                <p>Tu navegador no puede reproducir este vídeo.
+                    <a href="kling_5101_0.mp4">Descarga el vídeo de demostración</a>.
+                </p>
+            </video>
+            <details id="home-video-description">
+                <summary>Descripción del vídeo</summary>
+                <p>El vídeo comienza con una animación de una panadería llamada Bing-o-Bakery. Después muestra la
+                    interfaz de su página web mientras una voz en off explica sus conceptos. El archivo disponible no
+                    incluye subtítulos sincronizados.</p>
+            </details>
+        </section>
     </main>
 
     <script>
