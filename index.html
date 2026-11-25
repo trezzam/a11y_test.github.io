@@ -7,13 +7,14 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="style.css">
     <style>
-        body > header {
+        body>header {
             border-top: 8px solid #171513;
             border-bottom: 4px solid #d5c3a3;
         }
 
         /* Las letras forman parte de la imagen: el banner no debe recortarla. */
         #hero-banner {
+            display: block;
             width: 100%;
             aspect-ratio: 1536 / 354;
             background-image: url('banner_rural.jpg');
@@ -148,7 +149,7 @@
         </nav>
     </header>
 
-    <div id="hero-banner"></div>
+    <img id="hero-banner" src="banner_rural.jpg" alt="Casa rural El Grullo" width="1536" height="354">
     <main>
         <div class="banda-reserva">
             <h1>Un descanso real en Teruel</h1>
