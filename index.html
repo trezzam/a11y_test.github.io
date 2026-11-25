@@ -7,40 +7,72 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Banner con imagen de fondo mediante CSS */
+        body > header {
+            border-top: 8px solid #171513;
+            border-bottom: 4px solid #d5c3a3;
+        }
+
+        /* Las letras forman parte de la imagen: el banner no debe recortarla. */
         #hero-banner {
             width: 100%;
             aspect-ratio: 1536 / 354;
-            max-height: 340px;
-            /* Mantiene la proporción de la imagen para no recortar el texto del banner */
             background-image: url('banner_rural.jpg');
-            background-size: cover;
+            background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
+            border-bottom: 4px solid #d5c3a3;
         }
 
-        /*
-        .texto-banner {
-            color: #ffffff;
-            font-size: 24px;
-            padding: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            font-weight: bold;
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+            color: #3e3429;
         }
-*/
-        /* Botón vistoso pero con contraste insuficiente (Blanco sobre cian neón) */
-        /* Ratio aproximado 1.5:1 (Falla estrepitosamente el 4.5:1 de la WCAG AA) */
+
+        .banda-reserva {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 29px 32px;
+            margin-bottom: 32px;
+            background: #f6efe3;
+            border: 1px solid #e6d9c5;
+            border-radius: 16px;
+        }
+
+        .banda-reserva h1 {
+            margin: 0;
+            font-size: clamp(32px, 4.7vw, 48px);
+            line-height: 1.13;
+            letter-spacing: -.025em;
+        }
+
+        /* Contraste insuficiente intencionado para las pruebas de accesibilidad. */
         .btn-vistoso {
+            display: inline-flex;
+            flex: none;
+            align-items: center;
+            gap: 16px;
             background-color: #00ffd5;
             color: #ffffff;
-            padding: 20px 40px;
-            font-size: 20px;
+            padding: 15px 19px;
+            font-size: 16px;
             font-weight: bold;
             border: none;
             cursor: pointer;
-            text-transform: uppercase;
-            border-radius: 50px;
-            margin: 20px 0;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .btn-vistoso::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: currentColor;
+            clip-path: polygon(0 44%, 75% 44%, 49% 18%, 58% 9%, 100% 50%, 58% 91%, 49% 82%, 75% 56%, 0 56%);
         }
 
         /* Estilos para las bandas-tabla */
@@ -52,7 +84,17 @@
         .banda-texto {
             width: 50%;
             padding: 40px;
-            background-color: #fcfcfc;
+            background-color: #f6efe3;
+        }
+
+        .banda-texto h2 {
+            margin: 0 0 8px;
+            font-size: 36px;
+            line-height: 1.17;
+        }
+
+        .banda-texto p {
+            margin: 0;
         }
 
         .banda-img {
@@ -70,6 +112,18 @@
             width: 80%;
             margin: 50px auto;
             border: 1px solid #000;
+        }
+
+        .tabla-precios tr:first-child {
+            background: #efe3d1;
+        }
+
+        .tabla-precios td {
+            padding: 10px 12px;
+        }
+
+        footer p {
+            margin: 0;
         }
     </style>
 </head>
@@ -96,7 +150,7 @@
 
     <div id="hero-banner"></div>
     <main>
-        <div style="text-align: center; padding: 50px;">
+        <div class="banda-reserva">
             <h1>Un descanso real en Teruel</h1>
             <button class="btn-vistoso" onclick="location.href='reserva.html'">Reservar ya</button>
         </div>
