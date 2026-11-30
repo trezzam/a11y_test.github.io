@@ -12,6 +12,10 @@
             border-bottom: 4px solid #d5c3a3;
         }
 
+        .has-submenu.submenu-dismissed .submenu {
+            display: none;
+        }
+
         /* Las letras forman parte de la imagen: el banner no debe recortarla. */
         #hero-banner {
             display: block;
@@ -215,6 +219,22 @@
     <footer>
         <p>&copy; 2026 Casa Rural El Grullo - Teruel</p>
     </footer>
+    <script>
+        const activitiesMenu = document.querySelector('.has-submenu');
+        const activitiesLink = activitiesMenu.querySelector('a');
+        const activitiesSubmenu = activitiesMenu.querySelector('.submenu');
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || getComputedStyle(activitiesSubmenu).display === 'none') return;
+
+            if (activitiesSubmenu.contains(document.activeElement)) activitiesLink.focus();
+            activitiesMenu.classList.add('submenu-dismissed');
+        });
+
+        activitiesMenu.addEventListener('mouseleave', () => {
+            activitiesMenu.classList.remove('submenu-dismissed');
+        });
+    </script>
 </body>
 
 </html>
