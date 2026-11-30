@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Propuestas de maquetación - Mar</title>
+    <style>
+        :root {
+            --ink: #29241f;
+            --muted: #6a6259;
+            --line: #ded4c5;
+            --sand: #f6efe3;
+            --sand-deep: #d5c3a3;
+            --paper: #fffefa;
+            --sea: #356b70;
+            --warning: #fff0e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #ece9e2;
+            color: var(--ink);
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .board-header {
+            padding: 28px clamp(20px, 4vw, 56px) 24px;
+            background: #fffefa;
+            border-top: 8px solid #171513;
+            border-bottom: 4px solid var(--sand-deep);
+        }
+
+        .board-header p {
+            margin: 0 0 6px;
+            color: var(--sea);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .board-header h1 {
+            margin: 0;
+            font: 700 30px/1.15 Georgia, serif;
+        }
+
+        .board-header .intro {
+            max-width: 760px;
+            margin: 10px 0 0;
+            color: var(--muted);
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .proposal {
+            min-width: 0;
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid #d5d0c8;
+            box-shadow: 0 8px 24px rgba(41, 36, 31, .08);
+        }
+
+        .proposal-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .proposal-heading span {
+            color: var(--sea);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+        }
+
+        .proposal-heading h2 {
+            margin: 0;
+            font: 700 20px/1.2 Georgia, serif;
+        }
+
+        .proposal-heading p {
+            margin: 0 0 0 auto;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .site-preview {
+            overflow: hidden;
+            background: white;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-height: 66px;
+            padding: 9px 20px;
+            border-top: 6px solid #171513;
+            border-bottom: 3px solid var(--sand-deep);
+        }
+
+        .site-header img {
+            width: 48px;
+            height: auto;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: #949494;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .preview-main {
+            padding: 18px;
+        }
+
+        .preview-main h3,
+        .preview-main h4 {
+            color: #3e3429;
+            font-family: Georgia, serif;
+        }
+
+        .preview-main p {
+            margin-top: 6px;
+        }
+
+        .intro-band {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 17px;
+            background: var(--sand);
+            border: 1px solid #e6d9c5;
+            border-radius: 9px;
+        }
+
+        .intro-band h3,
+        .hero-copy h3 {
+            margin: 0;
+            font-size: 25px;
+            line-height: 1.12;
+        }
+
+        .intro-band p,
+        .hero-copy p {
+            margin-bottom: 0;
+            color: #635b52;
+            font-size: 13px;
+        }
+
+        .home-button {
+            flex: none;
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 7px;
+            background: #00ffd5;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 154px;
+            margin-top: 14px;
+            border: 1px solid var(--line);
+        }
+
+        .split-row img {
+            width: 100%;
+            height: 100%;
+            min-height: 154px;
+            object-fit: cover;
+        }
+
+        .split-copy {
+            align-self: center;
+            padding: 16px;
+        }
+
+        .split-copy h4 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .split-copy p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .test-area {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+        }
+
+        .test-area h4 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .search-demo,
+        .sample-box {
+            padding: 10px;
+            border: 1px solid #d2cec6;
+            background: #fffefa;
+        }
+
+        .search-demo label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+
+        .search-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-controls input {
+            width: 36%;
+            min-width: 0;
+            padding: 7px;
+            border: 1px solid #ccc;
+        }
+
+        .fake-button {
+            padding: 7px 9px;
+            border-radius: 4px;
+            background: #f3f3f3;
+            color: #000;
+            font-size: 11px;
+        }
+
+        .search-controls button,
+        .empty-button {
+            min-width: 54px;
+            min-height: 30px;
+            border: 0;
+        }
+
+        .bad-gallery {
+            display: flex;
+            width: max-content;
+            gap: 5px;
+            overflow: hidden;
+            border: 2px solid #c4c1c1;
+            padding: 5px;
+        }
+
+        .bad-gallery img {
+            width: 170px;
+            height: 82px;
+            object-fit: cover;
+        }
+
+        .gallery-window {
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .stress-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 9px;
+        }
+
+        .sample-box {
+            min-width: 0;
+            font-size: 10px;
+        }
+
+        .clipped-copy {
+            height: 2.8em;
+            overflow: hidden;
+            margin: 0;
+            padding: 2px;
+            background: var(--warning);
+            border: 1px solid #c5bfbf;
+        }
+
+        .locked-spacing {
+            margin: 0;
+            padding: 3px;
+            background: #fff3e0;
+            font-size: 10px !important;
+            line-height: 1 !important;
+            letter-spacing: normal !important;
+            word-spacing: normal !important;
+        }
+
+        .marquee-demo {
+            display: flex;
+            width: 360px;
+            animation: slide 5s linear infinite;
+        }
+
+        .marquee-demo img {
+            width: 90px;
+            height: 46px;
+            object-fit: cover;
+        }
+
+        @keyframes slide {
+            to {
+                transform: translateX(-180px);
+            }
+        }
+
+        .split-foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+            padding-top: 9px;
+            border-top: 3px solid var(--sand-deep);
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .editorial-hero {
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            min-height: 222px;
+            background: var(--sand);
+        }
+
+        .editorial-hero img {
+            width: 100%;
+            height: 100%;
+            min-height: 222px;
+            object-fit: cover;
+        }
+
+        .hero-copy {
+            align-self: center;
+            padding: 17px;
+        }
+
+        .hero-copy .eyebrow {
+            margin: 0 0 7px;
+            color: var(--sea);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .hero-copy .home-button {
+            margin-top: 12px;
+        }
+
+        .editorial-intro {
+            max-width: 590px;
+            margin: 13px auto;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .editorial-tests {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .editorial-tests .test-area {
+            min-width: 0;
+            margin: 0;
+            padding: 10px;
+            border: 1px solid var(--line);
+        }
+
+        .mini-table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .mini-table th,
+        .mini-table td {
+            padding: 6px;
+            border: 1px solid #c9c2b8;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .mini-table th {
+            background: var(--sand);
+        }
+
+        .preview-footer {
+            margin-top: 14px;
+            padding: 12px 10px 0;
+            border-top: 3px solid var(--sand-deep);
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .preview-footer h4 {
+            margin: 0 0 5px;
+            font-size: 15px;
+        }
+
+        .preview-footer p {
+            margin: 0 0 7px;
+        }
+
+        .preview-footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+        }
+
+        .preview-footer a {
+            color: #6a6259;
+        }
+
+        .board-note {
+            margin: 0 24px 24px;
+            padding: 13px 16px;
+            background: #fffefa;
+            border-left: 4px solid var(--sea);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 980px) {
+            .comparison {
+                grid-template-columns: 1fr;
+                max-width: 760px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .board-header h1 {
+                font-size: 25px;
+            }
+
+            .comparison {
+                padding: 12px;
+                gap: 14px;
+            }
+
+            .proposal-heading {
+                flex-wrap: wrap;
+            }
+
+            .proposal-heading p {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .preview-main {
+                padding: 12px;
+            }
+
+            .site-header {
+                padding-inline: 12px;
+                gap: 12px;
+            }
+
+            .site-nav {
+                gap: 8px;
+                font-size: 9px;
+            }
+
+            .intro-band {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .editorial-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .editorial-hero img {
+                min-height: 150px;
+                max-height: 180px;
+            }
+
+            .stress-grid,
+            .editorial-tests {
+                grid-template-columns: 1fr;
+            }
+
+            .split-foot {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="board-header">
+        <p>Casa Rural El Grullo · página Mar</p>
+        <h1>Dos caminos para la nueva maquetación</h1>
+        <div class="intro">Comparativa visual de propuestas alineadas con la HOME. Las muestras de pruebas de
+            accesibilidad siguen presentes en ambas.</div>
+    </header>
+
+    <main class="comparison">
+        <article class="proposal">
+            <header class="proposal-heading">
+                <span>PROPUESTA 01</span>
+                <h2>Bandas de la HOME</h2>
+                <p>La más continuista</p>
+            </header>
+            <div class="site-preview">
+                <div class="site-header">
+                    <img src="logoGrullo.png" alt="">
+                    <div class="site-nav"><span>La casa</span><span>Actividades</span><span>Reserva</span></div>
+                </div>
+                <div class="preview-main">
+                    <section class="intro-band">
+                        <div>
+                            <h3>Excursiones a la Costa</h3>
+                            <p>Aunque Teruel no tiene mar, acercamos la costa de Castellón.</p>
+                        </div>
+                        <button class="home-button">Reserva tu transporte</button>
+                    </section>
+                    <section class="split-row">
+                        <img src="Playa1.jpg" alt="Playa soleada">
+                        <div class="split-copy">
+                            <h4>Un día junto al mar</h4>
+                            <p>Traslados exclusivos desde la casa rural.</p>
+                        </div>
+                    </section>
+                    <section class="split-row">
+                        <div class="split-copy">
+                            <h4>Sabores de Teruel</h4>
+                            <p>Una galería para las imágenes y propuestas gastronómicas.</p>
+                        </div>
+                        <img src="paellaTeruel.jpg" alt="Paella de Teruel">
+                    </section>
+                    <section class="test-area">
+                        <h4>Buscador de páginas web</h4>
+                        <div class="search-demo">
+                            <label for="proposal-search-a">Término de búsqueda:</label>
+                            <div class="search-controls">
+                                <input id="proposal-search-a" placeholder="¿Qué buscas?">
+                                <span class="fake-button">Buscar</span>
+                                <span class="fake-button">Buscar real</span><span class="empty-button"></span>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="stress-grid">
+                        <section class="test-area">
+                            <h4>Galería de prueba</h4>
+                            <div class="gallery-window">
+                                <div class="bad-gallery"><img src="Playa1.jpg" alt="Playa soleada"><img
+                                        src="paellaTeruel.jpg" alt="Paella de Teruel"></div>
+                            </div>
+                        </section>
+                        <section class="test-area">
+                            <h4>Texto al ampliar</h4>
+                            <p class="clipped-copy">Este texto de prueba se recorta cuando aumenta el tamaño.</p>
+                        </section>
+                        <section class="test-area">
+                            <h4>Espaciado de texto</h4>
+                            <p class="sample-box locked-spacing">Los estilos importantes mantienen rígido este párrafo.
+                            </p>
+                        </section>
+                        <section class="test-area">
+                            <h4>Movimiento automático</h4>
+                            <div class="gallery-window">
+                                <div class="marquee-demo"><img src="Playa1.jpg" alt="Playa"><img src="paellaTeruel.jpg"
+                                        alt="Paella"><img src="Playa1.jpg" alt="Playa"><img src="paellaTeruel.jpg"
+                                        alt="Paella"></div>
+                            </div>
+                        </section>
+                    </div>
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>SC / ID</th>
+                                <th>Requisito</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>9.1.4.4</td>
+                                <td>Escalado de texto</td>
+                                <td>El texto desaparece haciendo zoom en la página.</td>
+                            </tr>
+                            <tr>
+                                <td>9.1.4.12</td>
+                                <td>Espaciado de texto</td>
+                                <td>el código base bloquea cualquier cambio, haciendo que el texto se mantenga rígido y
+                                    potencialmente ilegible</td>
+                            </tr>
+                            <tr>
+                                <td>9.1.4.10</td>
+                                <td>Reflow</td>
+                                <td>imagenes que rompen el criterio 1.4.10, ya que NO hacen reflow</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.2.2</td>
+                                <td>Pause, Stop, Hide</td>
+                                <td>Carrusel infinito sin pausa.</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.4.5</td>
+                                <td>Multiple Ways</td>
+                                <td>Carrusel infinito sin pausa</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.5.3</td>
+                                <td>Label in name</td>
+                                <td>Nombre accesible diferente al visual</td>
+                            </tr>
+                            <tr>
+                                <td>9.1.4.11</td>
+                                <td>Contraste NO textual</td>
+                                <td>Botones con contraste de fondo insuficiente (2 casos)</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.1.1</td>
+                                <td>Keyboard</td>
+                                <td>El botón no es operable con teclado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <footer class="preview-footer">
+                        <h4>Encuentra esta página de varias formas</h4>
+                        <p><strong>Ruta actual:</strong> Inicio &gt; Actividades &gt; Mar</p>
+                        <nav aria-label="Accesos rápidos del sitio">
+                            <a href="index.html">La casa</a><a href="mar.html" aria-current="page">Mar (página
+                                actual)</a><a href="montana.html">Montaña</a><a href="en-casa.html">En la casa</a><a
+                                href="reserva.html">Reserva</a><a href="contacto.html">Contáctanos</a>
+                        </nav>
+                    </footer>
+                </div>
+            </div>
+        </article>
+
+        <article class="proposal">
+            <header class="proposal-heading">
+                <span>PROPUESTA 02</span>
+                <h2>Portada editorial</h2>
+                <p>Más protagonismo para las fotos</p>
+            </header>
+            <div class="site-preview">
+                <div class="site-header">
+                    <img src="logoGrullo.png" alt="">
+                    <div class="site-nav"><span>La casa</span><span>Actividades</span><span>Reserva</span></div>
+                </div>
+                <div class="preview-main">
+                    <section class="editorial-hero">
+                        <img src="Playa1.jpg" alt="Playa soleada">
+                        <div class="hero-copy">
+                            <p class="eyebrow">Actividades desde El Grullo</p>
+                            <h3>El mar, a un viaje de distancia</h3>
+                            <p>Excursiones a las playas de Castellón desde Teruel.</p>
+                            <button class="home-button">Reserva transporte</button>
+                        </div>
+                    </section>
+                    <p class="editorial-intro">Una entrada visual más inmersiva, seguida por módulos compactos para las
+                        demostraciones y resultados.</p>
+                    <section class="editorial-tests">
+                        <div class="test-area">
+                            <h4>Buscador</h4>
+                            <div class="search-demo">
+                                <label for="proposal-search-b">Término de búsqueda:</label>
+                                <div class="search-controls"><input id="proposal-search-b"
+                                        placeholder="¿Qué buscas?"><span class="fake-button">Buscar</span><span
+                                        class="empty-button"></span></div>
+                            </div>
+                        </div>
+                        <div class="test-area">
+                            <h4>Galería sin reflow</h4>
+                            <div class="gallery-window">
+                                <div class="bad-gallery"><img src="Playa1.jpg" alt="Playa soleada"><img
+                                        src="paellaTeruel.jpg" alt="Paella de Teruel"></div>
+                            </div>
+                        </div>
+                        <div class="test-area">
+                            <h4>Escalado de texto</h4>
+                            <p class="clipped-copy">Este texto de prueba se recorta cuando aumenta el tamaño.</p>
+                        </div>
+                        <div class="test-area">
+                            <h4>Espaciado bloqueado</h4>
+                            <p class="sample-box locked-spacing">Los estilos importantes mantienen rígido este párrafo.
+                            </p>
+                        </div>
+                        <div class="test-area">
+                            <h4>Carrusel automático</h4>
+                            <div class="gallery-window">
+                                <div class="marquee-demo"><img src="Playa1.jpg" alt="Playa"><img src="paellaTeruel.jpg"
+                                        alt="Paella"><img src="Playa1.jpg" alt="Playa"><img src="paellaTeruel.jpg"
+                                        alt="Paella"></div>
+                            </div>
+                        </div>
+                        <div class="test-area">
+                            <h4>Resultados</h4>
+                            <p class="sample-box">Tabla compacta, después de las demostraciones.</p>
+                        </div>
+                    </section>
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>SC / ID</th>
+                                <th>Requisito</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>9.1.4.4</td>
+                                <td>Escalado de texto</td>
+                                <td>El texto desaparece haciendo zoom en la página.</td>
+                            </tr>
+                            <tr>
+                                <td>9.1.4.12</td>
+                                <td>Espaciado de texto</td>
+                                <td>el código base bloquea cualquier cambio, haciendo que el texto se mantenga rígido y
+                                    potencialmente ilegible</td>
+                            </tr>
+                            <tr>
+                                <td>9.1.4.10</td>
+                                <td>Reflow</td>
+                                <td>imagenes que rompen el criterio 1.4.10, ya que NO hacen reflow</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.2.2</td>
+                                <td>Pause, Stop, Hide</td>
+                                <td>Carrusel infinito sin pausa.</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.4.5</td>
+                                <td>Multiple Ways</td>
+                                <td>Carrusel infinito sin pausa</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.5.3</td>
+                                <td>Label in name</td>
+                                <td>Nombre accesible diferente al visual</td>
+                            </tr>
+                            <tr>
+                                <td>9.1.4.11</td>
+                                <td>Contraste NO textual</td>
+                                <td>Botones con contraste de fondo insuficiente (2 casos)</td>
+                            </tr>
+                            <tr>
+                                <td>9.2.1.1</td>
+                                <td>Keyboard</td>
+                                <td>El botón no es operable con teclado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <footer class="preview-footer">
+                        <h4>Encuentra esta página de varias formas</h4>
+                        <p><strong>Ruta actual:</strong> Inicio &gt; Actividades &gt; Mar</p>
+                        <nav aria-label="Accesos rápidos del sitio">
+                            <a href="index.html">La casa</a><a href="mar.html" aria-current="page">Mar (página
+                                actual)</a><a href="montana.html">Montaña</a><a href="en-casa.html">En la casa</a><a
+                                href="reserva.html">Reserva</a><a href="contacto.html">Contáctanos</a>
+                        </nav>
+                    </footer>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <p class="board-note">La propuesta 02, Portada editorial, ya está aplicada en <strong>mar.html</strong>. La versión
+        anterior se conserva en <strong>mar-viejo.html</strong> y no está enlazada desde los menús.</p>
+</body>
+
+</html>

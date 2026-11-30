@@ -4,8 +4,212 @@
 <head>
     <meta charset="UTF-8">
     <title>Actividades: Mar - Casa Rural</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="style.css">
+    <style>
+        body>header {
+            border-top: 8px solid #171513;
+            border-bottom: 4px solid #d5c3a3;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #3e3429;
+            font-family: Georgia, serif;
+        }
+
+        .editorial-hero {
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            margin-bottom: 30px;
+            background: #f6efe3;
+            border: 1px solid #e6d9c5;
+        }
+
+        .editorial-hero>img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+        }
+
+        .hero-copy {
+            align-self: center;
+            padding: 38px;
+        }
+
+        .hero-copy .eyebrow {
+            margin: 0 0 8px;
+            color: #356b70;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .hero-copy h1 {
+            margin: 0;
+            font-size: 42px;
+            line-height: 1.1;
+        }
+
+        .hero-copy h2 {
+            margin: 12px 0 0;
+            font-size: 22px;
+        }
+
+        .hero-copy .lead {
+            margin: 12px 0 18px;
+            color: #999;
+            font-size: 17px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-items: start;
+            margin-bottom: 36px;
+        }
+
+        .search-column {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .images-panel {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .scaling-panel {
+            grid-column: 1 / -1;
+        }
+
+        .search-panel {
+            padding: 12px 14px;
+        }
+
+        .search-panel h2 {
+            margin-bottom: 6px;
+            font-size: 19px;
+        }
+
+        .search-panel input {
+            width: 165px;
+            padding: 7px;
+            font-size: 14px;
+        }
+
+        .test-panel {
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid #e6d9c5;
+            background: #fffefa;
+            border-radius: 8px;
+        }
+
+        .test-panel h2 {
+            margin: 0 0 12px;
+            font-size: 21px;
+        }
+
+        .test-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .error-table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .error-table th,
+        .error-table td {
+            padding: 10px 12px;
+            border: 1px solid #c9c2b8;
+            text-align: left;
+        }
+
+        .error-table th {
+            background: #f6efe3;
+        }
+
+        .mar-footer {
+            margin-top: 14px;
+            padding: 12px 40px 18px;
+            border-top: 3px solid #d5c3a3;
+            background: #fffefa;
+            color: #6a6259;
+            text-align: left;
+            font-size: 10px;
+        }
+
+        .mar-footer h2 {
+            margin: 0 0 5px;
+            font-size: 15px;
+        }
+
+        .mar-footer p {
+            margin: 0 0 7px;
+            text-align: left;
+        }
+
+        .mar-footer nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .mar-footer nav a {
+            color: #6a6259;
+        }
+
+        @media (max-width: 760px) {
+            .editorial-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .editorial-hero>img {
+                min-height: 220px;
+                max-height: 360px;
+            }
+
+            .hero-copy {
+                padding: 25px;
+            }
+
+            .hero-copy h1 {
+                font-size: 34px;
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .images-panel {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .error-table {
+                font-size: 14px;
+            }
+
+            .mar-footer {
+                padding-right: 20px;
+                padding-left: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body class="page-with-focus">
@@ -28,85 +232,112 @@
     </header>
 
 
-    <section style="padding: 20px; border: 2px solid #555; background-color: #fff;">
-        <h2>Buscador de páginas web</h2>
+    <main>
+        <section class="editorial-hero">
+            <img src="Playa1.jpg" alt="Playa soleada">
+            <div class="hero-copy">
+                <p class="eyebrow">Actividades desde El Grullo</p>
+                <h1>El mar, a un viaje de distancia</h1>
+                <h2>Excursiones a la Costa</h2>
+                <p class="lead">Aunque Teruel no tiene mar, ofrecemos traslados exclusivos a las playas de Castellón.
+                </p>
+                <a href="reserva.html" style="color: #eee;">Reserva tu transporte aquí</a>
+            </div>
+        </section>
 
-        <div class="search-container" style="display: flex; flex-direction: column; gap: 10px;">
-            <label for="search-input">Término de búsqueda:</label>
+        <div class="test-grid">
+            <div class="search-column">
+                <section class="test-panel search-panel">
+                    <h2>Buscador de páginas web</h2>
+                    <div class="search-container" style="display: flex; flex-direction: column; gap: 5px;">
+                        <label for="search-input">Término de búsqueda:</label>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                            <input type="text" id="search-input" name="search" placeholder="¿Qué buscas?">
+                            <!-- ERROR 2.5.3: El aria-label NO incluye el texto visible "Buscar" -->
+                            <!-- ERROR 4.1.2: Se usa un DIV en lugar de un BUTTON o INPUT TYPE=SUBMIT -->
+                            <div id="fake-button" role="button" aria-label="Ejecutar consulta"
+                                onclick="alert('Buscando...')"
+                                style="padding: 7px; background: #f3f3f3; color: rgb(0, 0, 0); cursor: pointer; border-radius: 4px;">
+                                Buscar
+                            </div>
+                            <!--boton con texto-->
+                            <button id="real-button" onclick="alert('Buscando...')"
+                                style="border: 0px; padding: 6px 8px;">
+                                Buscar real
+                            </button>
+                            <!--boton sin texto-->
+                            <button id="real-button_no_text" onclick="alert('Buscando...')"
+                                style="width: 100px; height: 32px; border: 0px;">
+                            </button>
+                        </div>
+                    </div>
+                </section>
 
-            <div style="display: flex; gap: 10px;">
-                <input type="text" id="search-input" name="search" placeholder="¿Qué buscas?">
+                <script>
+                    // El "botón" no es un botón real, así que no se puede tabular ni activar con Enter
+                    // a menos que se añada tabindex y listeners de teclado (que no he puesto a propósito).
+                </script>
 
-                <!-- ERROR 2.5.3: El aria-label NO incluye el texto visible "Buscar" -->
-                <!-- ERROR 4.1.2: Se usa un DIV en lugar de un BUTTON o INPUT TYPE=SUBMIT -->
-                <div id="fake-button" role="button" aria-label="Ejecutar consulta" onclick="alert('Buscando...')"
-                    style="padding: 10px; background: #f3f3f3; color: rgb(0, 0, 0); cursor: pointer; border-radius: 4px;">
-                    Buscar
+                <section class="test-panel spacing-panel">
+                    <h2>Espaciado de texto</h2>
+                    <div style="border: 2px solid orange; padding: 10px;margin-bottom: 20px;">
+                        <p style="
+                font-size: 16px !important;
+                line-height: 1 !important;
+                letter-spacing: normal !important;
+                word-spacing: normal !important;
+                margin-bottom: 0px !important;
+                background: #fff3e0;">
+                            Este párrafo incumple el SC 1.4.12. Aunque intentes aplicar mediante
+                            estilos de usuario un interlineado de 1.5 o un espaciado de letras de 0.12,
+                            el uso de "!important" en el código base bloquea cualquier cambio,
+                            haciendo que el texto se mantenga rígido y potencialmente ilegible.
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            <section class="test-panel images-panel">
+                <h2>Imágenes y reflow</h2>
+                <style>
+                    /* Contenedor que rompe el Reflow */
+                    .gallery-no-reflow {
+                        display: flex;
+                        /* Alinea las imágenes en fila */
+                        flex-direction: row;
+                        flex-wrap: nowrap;
+                        /* CRÍTICO: Impide que las imágenes bajen (no hay wrap) */
+                        width: fit-content;
+                        /* Obliga al contenedor a estirarse horizontalmente */
+                        border: 3px solid rgb(196, 193, 193);
+                        padding: 10px;
+                    }
+
+                    .gallery-no-reflow img {
+                        display: block;
+                        /* Usamos px fijos para asegurar que crezcan con el zoom 
+           y fuercen el scroll horizontal */
+                        width: 600px;
+                        height: auto;
+                    }
+                </style>
+
+                <div class="gallery-no-reflow">
+                    <img src="Playa1.jpg" alt="Playa soleada">
+                    <img src="paellaTeruel.jpg" alt="Paella de Teruel">
                 </div>
 
-                <!--boton con texto-->
-                <button id="real-button" onclick="alert('Buscando...')" style="border: 0px;">
-                    Buscar real
-                </button>
+                <!-- las siguientes imagenes NO rompen el criterio 1.4.10, ya que  hacen reflow -->
+                <div class="gallery">
+                    <img src="Playa1.jpg" heigth="300">
+                    <img src="paellaTeruel.jpg" heigth="300">
+                </div>
+            </section>
 
-
-                <!--boton sin texto-->
-                <button id="real-button_no_text" onclick="alert('Buscando...')" style="width: 100px; border: 0px;">
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        // El "botón" no es un botón real, así que no se puede tabular ni activar con Enter 
-        // a menos que se añada tabindex y listeners de teclado (que no he puesto a propósito).
-    </script>
-
-    <main>
-        <h3>Excursiones a la Costa</h3>
-        <p style="color: #999;">Aunque Teruel no tiene mar, ofrecemos traslados exclusivos a las playas de Castellón.
-        </p>
-
-
-
-        <style>
-            /* Contenedor que rompe el Reflow */
-            .gallery-no-reflow {
-                display: flex;
-                /* Alinea las imágenes en fila */
-                flex-direction: row;
-                flex-wrap: nowrap;
-                /* CRÍTICO: Impide que las imágenes bajen (no hay wrap) */
-                width: fit-content;
-                /* Obliga al contenedor a estirarse horizontalmente */
-                border: 3px solid rgb(196, 193, 193);
-                padding: 10px;
-            }
-
-            .gallery-no-reflow img {
-                display: block;
-                /* Usamos px fijos para asegurar que crezcan con el zoom 
-           y fuercen el scroll horizontal */
-                width: 600px;
-                height: auto;
-            }
-        </style>
-
-        <div class="gallery-no-reflow">
-            <img src="Playa1.jpg" alt="Playa soleada">
-            <img src="paellaTeruel.jpg" alt="Paella de Teruel">
-        </div>
-
-        <!-- las siguientes imagenes NO rompen el criterio 1.4.10, ya que  hacen reflow -->
-        <div class="gallery">
-            <img src="Playa1.jpg" heigth="300">
-            <img src="paellaTeruel.jpg" heigth="300">
-        </div>
-
-        <a href="reserva.html" style="color: #eee;">Reserva tu transporte aquí</a>
-
-        <!-- CONTENEDOR PARA FALLO 1.4.4 -->
-        <div style="
+            <!-- CONTENEDOR PARA FALLO 1.4.4 -->
+            <section class="test-panel scaling-panel">
+                <h2>Escalado de texto</h2>
+                <div style="
     width: 100%; 
     height: 2.8em; 
     border: 2px solid rgb(197, 191, 191); 
@@ -116,88 +347,79 @@
     margin-bottom: 20px;
     background-color: #fff0f0;
     line-height: 1.2;">
-            <p style="font-size: 16px; margin: 0; padding: 2px;">
-                Este texto es una prueba de escalado. Al 100% de zoom cabe perfectamente en una sola línea,
-                pero si aumentas el zoom al 200%, el tamaño de la fuente obligará al texto a ocupar
-                varias líneas y, debido a la altura fija del contenedor, el resto del mensaje
-                desaparecerá de la vista del usuario.
-            </p>
+                    <p style="font-size: 16px; margin: 0; padding: 2px;">
+                        Este texto es una prueba de escalado. Al 100% de zoom cabe perfectamente en una sola línea,
+                        pero si aumentas el zoom al 200%, el tamaño de la fuente obligará al texto a ocupar
+                        varias líneas y, debido a la altura fija del contenedor, el resto del mensaje
+                        desaparecerá de la vista del usuario.
+                    </p>
+                </div>
+            </section>
+
+            <section class="test-panel">
+                <h2>Movimiento automático</h2>
+                <div style="overflow: hidden; border: 2px solid rgb(210, 206, 206); width: 300px; background: #eee;">
+                    <p style="margin: 5px; font-weight: bold; color: red;">❌ INCUMPLE SC 2.2.2</p>
+                    <div style="display: flex; width: 600px; animation: slide 5s linear infinite;">
+                        <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
+                        <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
+                        <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
+                        <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
+                    </div>
+                </div>
+
+                <style>
+                    @keyframes slide {
+                        0% {
+                            transform: translateX(0);
+                        }
+
+                        100% {
+                            transform: translateX(-300px);
+                        }
+                    }
+                </style>
+            </section>
+
+            <section class="test-panel">
+                <h2>Movimiento con control</h2>
+                <div
+                    style="overflow: hidden; border: 2px solid rgb(171, 177, 171); width: 300px; background: #eee; margin-top: 20px;">
+                    <p style="margin: 5px; font-weight: bold; color: green;">✅ CUMPLE SC 2.2.2</p>
+
+                    <div id="carruselCumple" style="display: flex; width: 600px; animation: slide 10s linear infinite;">
+                        <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
+                        <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
+                        <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
+                        <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
+                    </div>
+
+                    <button id="btnPausa" style="margin: 10px; padding: 5px 10px; cursor: pointer;">
+                        Pausar Movimiento
+                    </button>
+                </div>
+
+                <script>
+                    const carrusel = document.getElementById('carruselCumple');
+                    const btn = document.getElementById('btnPausa');
+                    let moviendo = true;
+
+                    btn.addEventListener('click', () => {
+                        if (moviendo) {
+                            carrusel.style.animationPlayState = 'paused';
+                            btn.textContent = 'Reactivar Movimiento';
+                        } else {
+                            carrusel.style.animationPlayState = 'running';
+                            btn.textContent = 'Pausar Movimiento';
+                        }
+                        moviendo = !moviendo;
+                    });
+                </script>
+            </section>
+
         </div>
 
-        <!-- CONTENEDOR PARA FALLO 1.4.12 -->
-        <div style="border: 2px solid orange; padding: 10px;margin-bottom: 20px;">
-            <p style="
-        font-size: 16px !important;
-        line-height: 1 !important; 
-        letter-spacing: normal !important; 
-        word-spacing: normal !important;
-        margin-bottom: 0px !important;
-        background: #fff3e0;">
-                Este párrafo incumple el SC 1.4.12. Aunque intentes aplicar mediante
-                estilos de usuario un interlineado de 1.5 o un espaciado de letras de 0.12,
-                el uso de "!important" en el código base bloquea cualquier cambio,
-                haciendo que el texto se mantenga rígido y potencialmente ilegible.
-            </p>
-        </div>
-
-        <div style="overflow: hidden; border: 2px solid rgb(210, 206, 206); width: 300px; background: #eee;">
-            <p style="margin: 5px; font-weight: bold; color: red;">❌ INCUMPLE SC 2.2.2</p>
-            <div style="display: flex; width: 600px; animation: slide 5s linear infinite;">
-                <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
-                <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
-                <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
-                <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
-            </div>
-        </div>
-
-        <style>
-            @keyframes slide {
-                0% {
-                    transform: translateX(0);
-                }
-
-                100% {
-                    transform: translateX(-300px);
-                }
-            }
-        </style>
-
-
-        <div
-            style="overflow: hidden; border: 2px solid rgb(171, 177, 171); width: 300px; background: #eee; margin-top: 20px;">
-            <p style="margin: 5px; font-weight: bold; color: green;">✅ CUMPLE SC 2.2.2</p>
-
-            <div id="carruselCumple" style="display: flex; width: 600px; animation: slide 10s linear infinite;">
-                <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
-                <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
-                <img src="Playa1.jpg" style="width: 150px; height: auto;" alt="Playa">
-                <img src="paellaTeruel.jpg" style="width: 150px; height: auto;" alt="Paella">
-            </div>
-
-            <button id="btnPausa" style="margin: 10px; padding: 5px 10px; cursor: pointer;">
-                Pausar Movimiento
-            </button>
-        </div>
-
-        <script>
-            const carrusel = document.getElementById('carruselCumple');
-            const btn = document.getElementById('btnPausa');
-            let moviendo = true;
-
-            btn.addEventListener('click', () => {
-                if (moviendo) {
-                    carrusel.style.animationPlayState = 'paused';
-                    btn.textContent = 'Reactivar Movimiento';
-                } else {
-                    carrusel.style.animationPlayState = 'running';
-                    btn.textContent = 'Pausar Movimiento';
-                }
-                moviendo = !moviendo;
-            });
-        </script>
-
-
-        <table border="1">
+        <table class="error-table" border="1">
             <thead>
                 <tr>
                     <th>SC / ID</th>
@@ -231,7 +453,7 @@
                 <tr>
                     <td>9.2.4.5</td>
                     <td>Multiple Ways</td>
-                    <td>Carrusel infinito sin pausa</td>
+                    <td>Falta de múltiples formas de acceder al contenido</td>
                 </tr>
                 <tr>
                     <td>9.2.5.3</td>
@@ -253,13 +475,12 @@
 
     </main>
 
-    <footer style="border-top: 1px solid #ccc; margin-top: 30px; padding: 20px;">
-        <h2 style="margin-top: 0;">Encuentra esta página de varias formas</h2>
+    <footer class="mar-footer">
+        <h2>Encuentra esta página de varias formas</h2>
 
         <p><strong>Ruta actual:</strong> Inicio &gt; Actividades &gt; Mar</p>
 
         <nav aria-label="Accesos rápidos del sitio">
-            <h3>Accesos rápidos</h3>
             <ul>
                 <li><a href="index.html">La casa</a></li>
                 <li><a href="mar.html" aria-current="page">Mar (página actual)</a></li>
